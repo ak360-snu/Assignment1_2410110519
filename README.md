@@ -1,145 +1,183 @@
-README
+Monty Hall: Cash or Bust Visualizer
 
-# Monty Hall "Cash or Bust" Visualizer
+A high-fidelity, interactive visualization of the Monty Hall problem designed with a clean, game-show aesthetic. This project replaces cartoon-style visuals with a professional interface focused on statistical insight, user interaction, and clear outcome analysis. A high-speed Turbo Mode enables large-scale simulations to empirically verify the advantages of switching strategies.
 
-A high-fidelity, interactive simulation of the Monty Hall problem. This project moves away from cartoonish visuals to a cleaner, game-show aesthetic where the goal is to win the **Cash Prize**. It focuses heavily on statistical proof via a "Turbo Mode" and provides immediate feedback on the impact of your strategic choices.
+Project Objective
 
------
+The primary goal of this project is to provide an intuitive and visually refined platform that allows users to:
 
-## 1\. Project Goal
+Experience the Monty Hall dilemma interactively by selecting doors and making real-time decisions.
 
-To build a professional visualization that allows users to:
+Visualize outcomes clearly using high-quality graphical assets (SVG or image-based), avoiding emojis or novelty visuals.
 
-1.  **Experience the Dilemma:** Physically choose a door, see a non-prize door open, and face the pressure of the "Switch or Stick" decision.
-2.  **Visualize the Cash:** Use high-quality assets (SVG icons or images) for the Cash Prize and "Bust" (losing) doors—**strictly no emojis**.
-3.  **Verify via Turbo Mode:** Run 1,000+ simulated games instantly to see the statistical divergence between sticking (33%) and switching (66%) visualized in a sleek "Live Statistics" dashboard.
-4.  **Analyze the "What If":** After every game, explicitly show the user *what would have happened* if they had made the opposite choice.
+Validate probability theory empirically through rapid simulations that demonstrate the statistical advantage of switching.
 
------
+Analyze counterfactual outcomes by showing what would have happened had the opposite decision been made.
 
-## 2\. The Rules (Cash Edition)
+Game Rules (Cash Edition)
 
-1.  **The Setup:** There are **3 Doors**.
-      * Behind **1 Door** is a **Stack of Cash**.
-      * Behind the other **2 Doors** is **Nothing/Zonk** (generic "Bust" symbol, NO emojis).
-2.  **The Pick:** The user selects one door.
-3.  **The Host Reveal:** The host (AI) opens one of the *other* doors that definitely contains **Nothing**.
-4.  **The Decision:** The user must choose to **STICK** with their current door or **SWITCH** to the remaining closed door.
-5.  **The Climax:** The final doors open. If the Cash is behind the chosen door, the user wins.
+Setup
 
------
+There are three doors.
 
-## 3\. Core Features
+One door conceals a Cash Prize.
 
-### 3.1 Interactive "TV Show" Mode
+The remaining two doors conceal Nothing (represented by a neutral “Bust” or empty asset).
 
-  * **Visuals:** Three sleek, modern doors.
-  * **Game Flow:**
-    1.  **Selection:** User clicks a door. It highlights Gold.
-    2.  **Tension:** Short pause.
-    3.  **Host Action:** One of the unpicked, losing doors opens to reveal "Empty/Trash".
-    4.  **The Choice:** Two large buttons appear: `STICK` and `SWITCH`.
-    5.  **Result:** The chosen door opens.
-          * **Win:** Cash animation plays.
-          * **Loss:** "Bust" image appears.
-    6.  **Impact Reflection:** A message appears below the result:
-        > *"You stuck with Door 1 and LOST. If you had switched to Door 2, you would have WON."*
+Initial Selection
 
-### 3.2 Turbo Simulation Mode (The Statistical Bay)
+The user selects one door.
 
-A dedicated dashboard for running high-speed simulations.
+Host Reveal
 
-  * **Initial State (Pre-Simulation):**
-      * Shows only the **Expected Theory**:
-          * *Expected Stay Win Rate: \~33%*
-          * *Expected Switch Win Rate: \~66%*
-  * **Action:**
-      * User selects "1,000 Games" and clicks `Run Simulation`.
-  * **Post-Simulation State (Live Statistics):**
-      * The UI transforms to match the "Live Statistics" reference image:
-          * **Header:** "Live Statistics"
-          * **Always Stay:** A Yellow progress bar showing the actual result (e.g., **30.2%**).
-          * **Always Switch:** A Blue/Purple gradient progress bar showing the actual result (e.g., **69.8%**).
-          * **Counts:** Display exact Win/Loss numbers below the bars (e.g., "302W / 698L (1000 games)").
-          * **Footer:** A small note reiterating: *"Expected: Stay ≈ 33% | Switch ≈ 67%. The more games, the closer to expected values."*
+The host opens one of the unselected doors that does not contain the cash.
 
------
+Decision Point
 
-## 4\. Visual Design & Layout
+The user chooses whether to STICK with the original selection or SWITCH to the remaining unopened door.
 
-### 4.1 Aesthetics
+Outcome
 
-  * **Theme:** Dark mode, "High Stakes" feel. Deep greens (money), golds, and dark grays.
-  * **Assets:**
-      * `cash_stack.svg` (The Prize)
-      * `empty_vault.svg` (The Loss)
+All doors are revealed.
 
-### 4.2 The Dashboard (UI)
+If the chosen door contains the cash, the user wins.
 
-```text
+Core Features
+Interactive Game Show Mode
+
+A visually engaging, step-by-step experience that mirrors a real game show.
+
+Flow
+
+User selects a door (highlighted visually).
+
+A brief pause introduces tension.
+
+The host reveals a losing door.
+
+Two decision buttons appear: STICK or SWITCH.
+
+Final doors open and the result is displayed.
+
+A post-game explanation shows the counterfactual outcome:
+
+“You stuck with Door 1 and lost. If you had switched to Door 2, you would have won.”
+
+Turbo Simulation Mode (Statistical Bay)
+
+A dedicated analytics dashboard for high-volume simulations.
+
+Pre-Simulation
+
+Displays expected theoretical outcomes:
+
+Stay Win Rate ≈ 33%
+
+Switch Win Rate ≈ 66%
+
+Simulation
+
+User selects a simulation size (e.g., 1,000 games).
+
+The system runs simulations instantly.
+
+Post-Simulation (Live Statistics)
+
+A dynamic dashboard displays:
+
+Always Stay win rate (yellow progress bar).
+
+Always Switch win rate (blue/purple gradient bar).
+
+Exact win/loss counts.
+
+A note reinforcing convergence toward theoretical values as simulations increase.
+
+Visual Design & Interface
+Design Philosophy
+
+Theme: Dark mode with a high-stakes game-show atmosphere.
+
+Color Palette: Deep greens, gold accents, and neutral dark tones.
+
+Visual Assets:
+
+cash_stack.svg — winning outcome
+
+empty_vault.svg — losing outcome
+(No emojis are used anywhere in the interface.)
+
+Layout Overview
 +-------------------------------------------------------+
 |  MONTY HALL: CASH VISUALIZER                          |
 +-------------------------------------------------------+
 |                                                       |
 |   [ DOOR 1 ]       [ DOOR 2 ]       [ DOOR 3 ]        |
 |                                                       |
-|            (Status: Host revealed Door 3 is empty)    |
+|   Status: Host revealed Door 3 is empty               |
 |                                                       |
-|         [ STICK (Door 1) ]   [ SWITCH (Door 2) ]      |
+|   [ STICK (Door 1) ]   [ SWITCH (Door 2) ]            |
 |                                                       |
 +-------------------------------------------------------+
 |  IMPACT ANALYSIS                                      |
-|  "Last Round: You Stuck and Lost. Switching wins!"    |
+|  "You stuck and lost. Switching would have won."     |
 +-------------------------------------------------------+
 |  STATISTICAL BAY (TURBO MODE)                         |
-|  [Run 1000 Games]                                     |
+|  [ Run 1000 Games ]                                   |
 |                                                       |
-|  ● Live Statistics                                    |
+|  Live Statistics                                      |
 |                                                       |
-|  Always Stay                                   |
-|  [🟨🟨🟨🟨__________]                                 |
-|  0W / 0L (000 games) \                            |
+|  Always Stay                                          |
+|  [██████________] 30.2%                               |
+|  302W / 698L (1000 games)                             |
 |                                                       |
-|  Always Switch                                  |
-|  [🟦🟦🟦🟦🟦🟦🟦🟦__]                                 |
-|   0W / 0L (0000 games)                             |
+|  Always Switch                                       |
+|  [██████████____] 69.8%                               |
+|  698W / 302L (1000 games)                             |
 |                                                       |
-|  📊 Expected: Stay ≈ 33% | Switch ≈ 67%               |
+|  Expected: Stay ≈ 33% | Switch ≈ 67%                  |
 +-------------------------------------------------------+
-```
 
------
+Technical Design
+Counterfactual (“What If”) Engine
 
-## 5\. Technical Logic
+Each simulation evaluates both strategies simultaneously using the same game state. This ensures a fair, unbiased comparison between sticking and switching.
 
-### 5.1 The "What If" Engine
-
-The simulation runs **counterfactual analysis** for every single game seed. It doesn't just pick one strategy; it calculates the outcome for *both* strategies simultaneously to ensure the comparison is fair.
-
-```javascript
-// Pseudo-code for Simulation Loop
+// Pseudo-code for simulation logic
 games.forEach(game => {
-  // 1. Set up the game (Prize is random)
-  // 2. Player picks random door
-  // 3. Host reveals goat
-  
-  // 4. Calculate STAY outcome:
-  if (playerPick == prizeDoor) stayWins++;
-  
-  // 5. Calculate SWITCH outcome:
-  if (playerPick != prizeDoor) switchWins++;
+  // Randomly place prize
+  // Player selects a door
+  // Host reveals a non-prize door
+
+  // Evaluate STAY strategy
+  if (playerPick === prizeDoor) stayWins++;
+
+  // Evaluate SWITCH strategy
+  if (playerPick !== prizeDoor) switchWins++;
 });
-// 6. Update State with exact counts
-```
 
------
 
-## 6\. How to Run
+This approach guarantees that statistical differences arise solely from strategy choice, not random variance.
 
-1.  Clone the repository.
-2.  Install dependencies (React + Tailwind + Framer Motion).
-3.  Add your generic asset images to `/public/assets` (ensure no emojis are used).
-4.  `npm start` to run the visualizer.
-5.  Click **"Turbo Mode"** to see the Live Statistics populate and compare against the theory.
+Getting Started
 
------
+Clone the repository.
+
+Install dependencies:
+
+npm install
+
+
+Add required asset images to /public/assets.
+
+Start the development server:
+
+npm start
+
+
+Use Turbo Mode to run simulations and observe statistical convergence in real time.
+
+License & Usage
+
+This project is intended for educational, demonstrative, and analytical purposes. Contributions and enhancements are welcome.
+
